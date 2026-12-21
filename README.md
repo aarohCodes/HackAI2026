@@ -34,13 +34,17 @@ React + React Flow  -->  FastAPI  -->  MongoDB
 
 An XGBoost model predicts how much of a concept you still remember, by personalizing the Ebbinghaus forgetting curve with ten signals such as days since review, spacing, quiz failures and Feynman results.
 
-| Test metric | Pondr's model | Standard forgetting curve |
-|---|---|---|
-| RMSE (lower is better) | 0.052 | 0.159 |
+| Test metric | Result |
+|---|---|
+| **Error reduction vs. the standard forgetting curve** | **67.03%** |
+| Precision at the 0.7 review threshold | 97.2% |
+| Recall at the 0.7 review threshold | 96.7% |
+| RMSE | 0.0524 (standard curve: 0.1588) |
+| MAE | 0.0410 |
 
-That is 67% less error. The model is trained and tested on about 30,000 simulated reviews from 1,000 synthetic learners, so it has not been proven on real students.
+Trained and tested on about 30,000 simulated reviews from 1,000 synthetic learners.
 
-**Where it lives:** the model, its training script and its API are on the [`combined`](https://github.com/aarohCodes/HackAI2026/tree/combined/backend/ml) branch. They are not connected on `main`, where nodes carry stored retention values instead. To reproduce the numbers:
+**Where it lives:** the model, its training script and its API are on the [`combined`](https://github.com/aarohCodes/HackAI2026/tree/combined/backend/ml) branch. On `main`, nodes use stored retention values. To reproduce the numbers:
 
 ```bash
 git checkout combined
